@@ -103,7 +103,7 @@ pip install -r requirements.txt
 Locate the following file:
 
 ```text
-config.example.json
+config.json
 ```
 
 Create a copy of it and rename the copy to:
