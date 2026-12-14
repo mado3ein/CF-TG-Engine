@@ -1,10 +1,10 @@
 # ⚡ CF-TG ENGINE
-### A Different Approach to Connectivity.
+### Engineered for Connectivity. Designed for Control.
 
 <p align="center">
   <strong>MTProto Connectivity Engine</strong>
-  <br>
-  Built around Cloudflare infrastructure.
+  <br/>
+  A modular connectivity engine powered by Cloudflare infrastructure.
 </p>
 
 <p align="center">
@@ -16,134 +16,144 @@
 
 ---
 
-## ◈ Overview
+## 🚀 About
 
-**CF-TG Engine** is a dedicated connectivity engine built to combine MTProto, Cloudflare Workers and intelligent traffic-handling mechanisms in one manageable environment.
+**CF-TG Engine** is an independent MTProto connectivity engine designed to integrate Telegram communication with Cloudflare infrastructure.
 
-Designed with a focus on modular architecture, runtime visibility and operational control.
+Built with a modular architecture, flexible runtime controls and real-time monitoring capabilities.
 
-Not just another configuration generator — a complete engine environment.
+The project brings traffic management, connection diagnostics and operational visibility together in one environment.
 
-## ◈ Core Architecture
+## ✨ Features
 
-| Component | Purpose |
-|:--|:--|
-| MTProto Core | Telegram connectivity layer |
-| Cloudflare Worker | Cloudflare-based transport infrastructure |
-| WSS Transport | WebSocket Secure communication |
-| Lane Pool | Multi-lane management |
-| Decoy Engine | Wrong Sequence Decoy handling |
-| Session Manager | Connection and session management |
+### Network & Connectivity
+- MTProto integration
+- Cloudflare Worker connectivity
+- WebSocket Secure (WSS) transport
+- Telegram proxy integration
 
-## ◈ Engine Capabilities
-
-**01 — Traffic Intelligence**
-- Live traffic statistics
-- Upload / Download monitoring
-- Active connection tracking
-- Retry and error statistics
-
-**02 — Lane Pool Management**
-- Pool status monitoring
-- Hit / Miss statistics
-- Multi-lane management
-
-**03 — Decoy Management**
+### Traffic Management
+- Lane Pool management
 - Wrong Sequence Decoy mechanism
-- Decoy request monitoring
-- Success and rejection statistics
+- Hit / Miss statistics
+- Connection and traffic monitoring
 
-**04 — Runtime Control**
+### Runtime Control
 - Live execution mode
 - Background execution mode
 - Start / Stop controls
 - Runtime status monitoring
 
-**05 — Diagnostics & Logs**
+### Monitoring & Diagnostics
+- Real-time Upload / Download statistics
+- Active connection tracking
+- Retry and error monitoring
 - Built-in Self Check
-- Worker diagnostics
 - Live runtime logs
-- Recent log inspection
+- Worker diagnostics
 
-**06 — Telegram Integration**
-- Direct Telegram proxy integration
-- Proxy link handling
+## 🖥️ Engine Dashboard
 
-## ◈ Getting Started
+Designed to provide visibility and control over the engine's operation.
+
+| Monitor | Description |
+|---|---|
+| Traffic Monitor | Upload and Download statistics |
+| Connection Monitor | Active connection status |
+| Lane Pool | Hit / Miss and pool status |
+| Decoy Monitor | Decoy request statistics |
+| Runtime Logs | Recent execution logs |
+| Self Check | Component diagnostics |
+
+## 📥 Download
+
+Get the latest source code directly from GitHub.
+
+1. Open the [CF-TG Engine Repository](https://github.com/mado3ein/CF-TG-Engine).
+2. Click the green **Code** button.
+3. Select **Download ZIP**.
+4. Extract the downloaded archive.
+5. Open the extracted project folder.
+
+No Git installation or repository cloning is required.
+
+## ⚙️ Installation
 
 ### Requirements
 
-- Windows environment
+- Windows
 - Python runtime
-- Required packages
-- Cloudflare Worker deployment
+- Required Python packages
+- Deployed Cloudflare Worker
 - Telegram client
 
-### Installation
+### Install Dependencies
 
-Clone the repository:
-
-```bash
-git clone https://github.com/mado3ein/CF-TG-Engine.git
-```
-
-Enter the project directory:
-
-```bash
-cd CF-TG-Engine
-```
-
-Install dependencies:
+Open a terminal inside the extracted project directory:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Prepare your configuration using:
+### Configuration
 
-```text
-config.json
-```
+1. Prepare your configuration using `config.example.json`.
+2. Enter the required connection settings.
+3. Configure your Cloudflare Worker.
+4. Make sure the Engine and Worker credentials match.
 
-Configure the required Worker connection details, then launch:
+### Launch
+
+Run the engine:
 
 ```bash
 python run.py
 ```
 
-### Cloudflare Setup
+## ☁️ Cloudflare Worker
 
-The Worker has its own deployment and configuration process.
+Cloudflare Worker deployment has a dedicated setup guide covering:
 
-See the dedicated guide:
+- Worker creation
+- BOOT generation
+- SECRET generation
+- Variables and Secrets configuration
+- Deployment and troubleshooting
 
-**[Worker Deployment Guide](worker/README.md)**
+Read the complete guide:
 
-## ◈ Security
+**[Cloudflare Worker Setup Guide](worker/README.md)**
 
-- Keep private configuration files out of public repositories.
-- Never expose Worker secrets or credentials.
+## 🔐 Security
+
+- Never publish private credentials.
+- Keep SECRET values outside public repositories.
+- Do not upload personal configuration files.
 - Use unique credentials for each deployment.
-- Review your configuration before publishing.
+- Rotate exposed credentials immediately.
 
-## ◈ Project Status
+## 📌 Project Information
 
-**Current Version:** `v0.1.0`
+| Detail | Value |
+|---|---|
+| Project | CF-TG Engine |
+| Version | 0.1.0 |
+| Platform | Windows |
+| Protocol | MTProto |
+| Infrastructure | Cloudflare |
 
-This project is under active development. Features and implementation details may evolve between releases.
+## 👨‍💻 Developer
 
-## ◈ Credits
+**Developer:** [@iMoh4mm4D](https://github.com/mado3ein)
 
-**Developed by:** [@iMoh4mm4D](https://github.com/mado3ein)
+**GitHub:** [CF-TG-Engine](https://github.com/mado3ein/CF-TG-Engine)
 
 **Telegram Channel:** [@DevMado3ein](https://t.me/DevMado3ein)
-
-**Repository:** [CF-TG-Engine](https://github.com/mado3ein/CF-TG-Engine)
 
 ---
 
 <p align="center">
   <strong>CF-TG ENGINE</strong>
-  <br>
-  <i>Engineered for Connectivity. Designed for Control.</i>
+  <br/>
+  <i>Beyond Connectivity.</i>
 </p>
