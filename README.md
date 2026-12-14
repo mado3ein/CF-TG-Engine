@@ -1,9 +1,9 @@
 # ⚡ CF-TG ENGINE
+
 ### Engineered for Connectivity. Designed for Control.
 
 <p align="center">
-  <strong>MTProto Connectivity Engine</strong>
-  <br/>
+  <strong>MTProto Connectivity Engine</strong><br/>
   A modular connectivity engine powered by Cloudflare infrastructure.
 </p>
 
@@ -16,15 +16,15 @@
 
 ---
 
-## 🚀 About
+## ◈ About
 
 **CF-TG Engine** is an independent MTProto connectivity engine designed to integrate Telegram communication with Cloudflare infrastructure.
 
-Built with a modular architecture, flexible runtime controls and real-time monitoring capabilities.
+Built with a modular architecture, flexible runtime controls and real-time monitoring capabilities, it brings traffic management, connection diagnostics and operational visibility together in one environment.
 
-The project brings traffic management, connection diagnostics and operational visibility together in one environment.
+The engine is designed to work with your own Cloudflare Worker deployment and configuration.
 
-## ✨ Features
+## ◈ Features
 
 ### Network & Connectivity
 - MTProto integration
@@ -52,7 +52,7 @@ The project brings traffic management, connection diagnostics and operational vi
 - Live runtime logs
 - Worker diagnostics
 
-## 🖥️ Engine Dashboard
+## ◈ Engine Dashboard
 
 Designed to provide visibility and control over the engine's operation.
 
@@ -65,7 +65,7 @@ Designed to provide visibility and control over the engine's operation.
 | Runtime Logs | Recent execution logs |
 | Self Check | Component diagnostics |
 
-## 📥 Download
+## ◈ Download
 
 Get the latest source code directly from GitHub.
 
@@ -77,62 +77,115 @@ Get the latest source code directly from GitHub.
 
 No Git installation or repository cloning is required.
 
-## ⚙️ Installation
+## ◈ Requirements
 
-### Requirements
+Before running the engine, make sure you have:
 
 - Windows
-- Python runtime
+- Python installed
 - Required Python packages
-- Deployed Cloudflare Worker
-- Telegram client
+- A deployed Cloudflare Worker
+- Your own Worker URL, BOOT and SECRET credentials
+- A Telegram client
 
-### Install Dependencies
+## ◈ Installation
 
-Open a terminal inside the extracted project directory:
+### 1. Install Dependencies
+
+Open CMD or PowerShell inside the extracted project directory and run:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Configuration
+### 2. Prepare Configuration
 
-1. Prepare your configuration using `config.example.json`.
-2. Enter the required connection settings.
-3. Configure your Cloudflare Worker.
-4. Make sure the Engine and Worker credentials match.
+Locate the following file:
 
-### Launch
-
-Run the engine:
-
-```bash
-python run.py
+```text
+config.example.json
 ```
 
-## ☁️ Cloudflare Worker
+Create a copy of it and rename the copy to:
 
-Cloudflare Worker deployment has a dedicated setup guide covering:
+```text
+config.json
+```
 
-- Worker creation
-- BOOT generation
-- SECRET generation
-- Variables and Secrets configuration
-- Deployment and troubleshooting
+You must edit your own `config.json` file before launching the engine.
+
+### 3. Configure Your Cloudflare Worker
+
+Open `config.json` using a text editor.
+
+Enter your own Cloudflare Worker information in the corresponding configuration fields.
+
+| Setting | What to Enter |
+|---|---|
+| `WORKER` | Your deployed Cloudflare Worker URL |
+| `BOOT` | Your generated BOOT value |
+| `SECRET` | Your generated SECRET value |
+
+**Important:**
+
+- Replace the Worker URL with the URL of your own deployed Cloudflare Worker.
+- Replace the BOOT value with the BOOT generated for your Worker.
+- Replace the SECRET value with the SECRET configured in Cloudflare.
+- Make sure all three values belong to the same Worker deployment.
+
+The configuration key names must match the fields defined in `config.example.json`. If your sample configuration uses a different name for the Worker URL, use that exact key.
+
+### 4. Save Your Configuration
+
+Save `config.json` after entering all required values.
+
+Keep this file private. Do not upload it to GitHub or share your SECRET credentials.
+
+## ◈ Cloudflare Worker Setup
+
+CF-TG Engine requires a deployed Cloudflare Worker configured with matching credentials.
+
+The dedicated Worker guide explains:
+
+- Creating a Cloudflare Worker
+- Generating BOOT
+- Generating SECRET
+- Adding Variables and Secrets
+- Deploying your Worker
+- Getting your Worker URL
+- Connecting the Worker to CF-TG Engine
+- Troubleshooting common issues
 
 Read the complete guide:
 
 **[Cloudflare Worker Setup Guide](worker/README.md)**
 
-## 🔐 Security
+## ◈ Launch
 
-- Never publish private credentials.
-- Keep SECRET values outside public repositories.
-- Do not upload personal configuration files.
-- Use unique credentials for each deployment.
-- Rotate exposed credentials immediately.
+CF-TG Engine must be launched with **Administrator privileges**.
 
-## 📌 Project Information
+1. Open the extracted project folder.
+2. Locate `run-admin.cmd`.
+3. Right-click the file.
+4. Select **Run as administrator**.
+5. Approve the Windows UAC prompt.
+
+The launcher will start CF-TG Engine with the required privileges.
+
+**Important:** Make sure `config.json` is configured before launching the engine.
+
+## ◈ Security
+
+Protect your deployment credentials.
+
+- Never publish your personal `config.json`.
+- Never expose your SECRET value.
+- Keep your Worker credentials private.
+- Do not reuse exposed credentials.
+- Rotate credentials immediately if they become public.
+- Do not commit private configuration files to GitHub.
+
+## ◈ Project Information
 
 | Detail | Value |
 |---|---|
@@ -140,20 +193,20 @@ Read the complete guide:
 | Version | 0.1.0 |
 | Platform | Windows |
 | Protocol | MTProto |
+| Transport | WSS |
 | Infrastructure | Cloudflare |
 
-## 👨‍💻 Developer
+## ◈ Developer
 
 **Developer:** [@iMoh4mm4D](https://github.com/mado3ein)
 
-**GitHub:** [CF-TG-Engine](https://github.com/mado3ein/CF-TG-Engine)
+**GitHub Repository:** [CF-TG Engine](https://github.com/mado3ein/CF-TG-Engine)
 
 **Telegram Channel:** [@DevMado3ein](https://t.me/DevMado3ein)
 
 ---
 
 <p align="center">
-  <strong>CF-TG ENGINE</strong>
-  <br/>
+  <strong>CF-TG ENGINE</strong><br/>
   <i>Beyond Connectivity.</i>
 </p>
