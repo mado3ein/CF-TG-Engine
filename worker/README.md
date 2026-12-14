@@ -4,9 +4,9 @@
 
 The Cloudflare Worker is a required component of CF-TG Engine.
 
-Each user must deploy their own Worker, generate unique credentials and configure the Engine to connect to that deployment.
+Each user must deploy their own Worker, generate unique credentials and configure the Engine to connect to their deployment.
 
-This guide covers the complete setup process.
+This guide covers the complete setup process, from Worker creation to Engine configuration.
 
 ---
 
@@ -21,7 +21,7 @@ This guide covers the complete setup process.
 
 ### Get the Worker Source Code
 
-Open the following file in the CF-TG Engine repository:
+Open this file in the CF-TG Engine repository:
 
 `worker/telegram_webproxy.upstream.js`
 
@@ -29,59 +29,49 @@ Open the following file in the CF-TG Engine repository:
 2. Copy its entire contents.
 3. Return to the Cloudflare Worker code editor.
 4. Replace the existing editor content with the copied source code.
-5. Save and Deploy.
+5. Select **Save and Deploy**.
 
-**Important:** Copy the complete source code, not the contents of this README file.
+**Important:** Copy the complete JavaScript source code, not this README file.
 
 ---
 
-## ◈ 02 — Generate BOOT
+## ◈ 02 — Generate BOOT & SECRET
 
-BOOT is a private credential used by the Worker and Engine.
+You can generate both credentials using a single PowerShell command.
 
-It must be generated randomly.
+### Open PowerShell
 
-Open **PowerShell** on Windows and execute:
+1. Press `Win + X`.
+2. Select **Terminal** or **Windows PowerShell**.
+3. Copy and execute the following command:
 
 ```powershell
-$bytes = New-Object byte[] 24
-$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
-$rng.GetBytes($bytes)
-$rng.Dispose()
-$BOOT = -join ($bytes | ForEach-Object { $_.ToString('x2') })
-$BOOT
+$r=[Security.Cryptography.RandomNumberGenerator]::Create();$b=New-Object byte[] 24;$r.GetBytes($b);$BOOT=([BitConverter]::ToString($b)).Replace('-','').ToLower();$s=New-Object byte[] 16;$r.GetBytes($s);$SECRET=([BitConverter]::ToString($s)).Replace('-','').ToLower();$r.Dispose();Write-Host "BOOT=$BOOT";Write-Host "SECRET=$SECRET"
 ```
 
-This generates a 48-character hexadecimal value.
+The command automatically generates two random credentials:
 
-Copy the generated value and keep it available for the next steps.
+| Credential | Format |
+|---|---|
+| `BOOT` | 48-character hexadecimal value |
+| `SECRET` | 32-character hexadecimal value |
+
+PowerShell will display both values:
+
+```text
+BOOT=YOUR_GENERATED_BOOT
+SECRET=YOUR_GENERATED_SECRET
+```
+
+Copy both generated values and keep them available for the next steps.
+
+**Important:** Generate your own credentials. Never use someone else's BOOT or SECRET.
 
 ---
 
-## ◈ 03 — Generate SECRET
+## ◈ 03 — Configure Cloudflare Variables & Secrets
 
-SECRET is another private credential shared between your Worker and Engine.
-
-Execute the following command in PowerShell:
-
-```powershell
-$bytes = New-Object byte[] 16
-$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
-$rng.GetBytes($bytes)
-$rng.Dispose()
-$SECRET = -join ($bytes | ForEach-Object { $_.ToString('x2') })
-$SECRET
-```
-
-This generates a 32-character hexadecimal value.
-
-Copy the generated value and keep it private.
-
----
-
-## ◈ 04 — Configure Cloudflare Variables & Secrets
-
-Open your deployed Worker in Cloudflare Dashboard.
+Open your deployed Worker in the Cloudflare Dashboard.
 
 Navigate to:
 
@@ -98,57 +88,58 @@ Make sure:
 
 - The variable name is exactly `BOOT`.
 - The secret name is exactly `SECRET`.
-- Both values match the credentials generated in the previous steps.
+- Both values match the credentials generated in the previous step.
 - Do not add quotation marks around the values.
+- Keep `SECRET` private.
 
 Save your changes and deploy the Worker if Cloudflare requests it.
 
 ---
 
-## ◈ 05 — Get Your Worker URL
+## ◈ 04 — Get Your Worker URL
 
 After successful deployment:
 
 1. Open your Worker overview page.
 2. Find the assigned Worker domain.
-3. Copy the public Worker URL.
+3. Copy its public URL.
 
-For example, a Worker URL has this general format:
+A Worker URL generally looks like this:
 
 `https://your-worker.your-account.workers.dev`
 
 You will need this address when configuring CF-TG Engine.
 
-**Important:** In the Engine configuration, enter only the hostname.
+**Important:** The Engine configuration uses the Worker hostname, not the complete URL.
 
-Do not include:
+For example:
 
-- `https://`
-- `http://`
-- URL paths
-- A trailing slash
+- Correct: `your-worker.your-account.workers.dev`
+- Incorrect: `https://your-worker.your-account.workers.dev`
+
+Do not include `https://`, URL paths or a trailing slash in `worker_host`.
 
 ---
 
-## ◈ 06 — Configure CF-TG Engine
+## ◈ 05 — Configure CF-TG Engine
 
-Open the CF-TG Engine project folder.
+Open the extracted CF-TG Engine project folder.
 
 Locate:
 
 `config.example.json`
 
-Create a copy and rename it to:
+Create a copy and rename the copy to:
 
 `config.json`
 
 Open `config.json` using a text editor.
 
-Find the following settings and replace their values:
+Find the following configuration settings:
 
 | Configuration Key | Value |
 |---|---|
-| `worker_host` | Your Worker hostname |
+| `worker_host` | Your Cloudflare Worker hostname |
 | `worker_port` | `443` |
 | `worker_boot` | Your generated BOOT |
 | `worker_secret` | Your generated SECRET |
@@ -164,42 +155,41 @@ Find the following settings and replace their values:
 }
 ```
 
-The example above only demonstrates the required fields. Keep the other settings from your original `config.example.json`.
+The example only demonstrates the Worker-related settings.
 
-**Important:**
+**Keep all other settings from your original `config.example.json`.**
 
-- `worker_host` must contain only the hostname, without `https://`.
-- `worker_boot` must match the Cloudflare `BOOT` value.
-- `worker_secret` must match the Cloudflare `SECRET` value.
-- All credentials must belong to the same Worker deployment.
+### Configuration Checklist
+
+- Replace `worker_host` with your own Worker hostname.
+- Set `worker_port` to `443`.
+- Replace `worker_boot` with your generated BOOT.
+- Replace `worker_secret` with your generated SECRET.
+- Make sure the credentials match the values configured in Cloudflare.
+- Save the file as `config.json`.
+
+All credentials must belong to the same Worker deployment.
 
 ---
 
-## ◈ 07 — Verify Your Worker
+## ◈ 06 — Deploy and Verify
 
-After configuring the Worker, open this address in your browser:
+After configuring your Worker:
+
+1. Return to Cloudflare Dashboard.
+2. Open your Worker.
+3. Check its deployment status.
+4. Review the Worker logs if deployment or requests fail.
+
+If your Worker source provides a health endpoint, you can test it using:
 
 `https://YOUR-WORKER-HOST/health`
 
 Replace `YOUR-WORKER-HOST` with your actual Worker hostname.
 
-A successful response should look like this:
-
-```json
-{"ok":true}
-```
-
-If the response is unsuccessful:
-
-- Check that `BOOT` is configured.
-- Check that `SECRET` is configured.
-- Verify that both values are correct.
-- Check the Worker deployment status.
-- Review Cloudflare runtime logs.
-
 ---
 
-## ◈ 08 — Launch CF-TG Engine
+## ◈ 07 — Launch CF-TG Engine
 
 After completing the Worker and Engine configuration:
 
@@ -212,31 +202,33 @@ After completing the Worker and Engine configuration:
 
 The Engine will start using your personal Cloudflare Worker configuration.
 
+**Important:** Always launch the Engine through `run-admin.cmd` with Administrator privileges.
+
+---
+
+## ◈ 08 — Troubleshooting
+
+| Problem | What to Check |
+|---|---|
+| Worker deployment fails | Review Cloudflare deployment errors |
+| Engine cannot connect | Check `worker_host` and `worker_port` |
+| Authentication fails | Verify BOOT and SECRET values |
+| Invalid configuration | Check JSON syntax and configuration keys |
+| Worker returns an error | Review Cloudflare Worker logs |
+| Connection is unavailable | Verify Worker deployment and credentials |
+
 ---
 
 ## ◈ Security Guidelines
 
-Protect your Worker credentials.
+Protect your deployment credentials.
 
-- Never publish your SECRET value.
+- Never publish your `SECRET` value.
 - Never share your private BOOT value.
 - Never upload your personal `config.json` to GitHub.
 - Generate unique credentials for your own deployment.
-- Do not reuse credentials exposed publicly.
+- Keep your Cloudflare account secure.
 - Rotate credentials immediately if they become exposed.
-
----
-
-## ◈ Troubleshooting
-
-| Problem | What to Check |
-|---|---|
-| Worker returns HTTP 500 | Verify BOOT and SECRET configuration |
-| Engine cannot connect | Check worker_host and worker_port |
-| Authentication fails | Ensure BOOT and SECRET match |
-| Invalid configuration | Check hostname format and credential values |
-| Worker deployment fails | Review Cloudflare deployment logs |
-| Health check fails | Verify Worker deployment and environment settings |
 
 ---
 
