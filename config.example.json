@@ -1,0 +1,23 @@
+{
+  "worker_host": "example.workers.dev",
+  "worker_port": 443,
+  "worker_boot": "PUT_BOOT_FROM_WORKER_HERE",
+  "worker_secret": "dd00000000000000000000000000000000",
+  "listen_host": "127.0.0.1",
+  "listen_port": 8443,
+  "transport": {
+    "target_ips": [],
+    "decoy_enabled": true,
+    "decoy_sni": "auth.vercel.com",
+    "decoy_flags": "psh,ack",
+    "decoy_seq_offset": 32768
+  },
+  "lane_pool_size": 4,
+  "lane_pool_ttl_seconds": 40,
+  "session_refresh_seconds": 240,
+  "max_lanes_per_session": 100,
+  "connect_timeout_seconds": 12,
+  "ws_ping_seconds": 20,
+  "ws_idle_timeout_seconds": 0,
+  "log_level": "info"
+}

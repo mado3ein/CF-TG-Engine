@@ -1,0 +1,5 @@
+# The engine itself is stdlib-only. pydivert is required for the native
+# wrong_seq decoy (WinDivert packet injection on Windows); cryptography is
+# optional and only used by the MTProto header inspector.
+pydivert>=3.0
+cryptography>=41
