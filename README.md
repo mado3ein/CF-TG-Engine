@@ -102,7 +102,7 @@ pip install -r requirements.txt
 Prepare your configuration using:
 
 ```text
-config.example.json
+config.json
 ```
 
 Configure the required Worker connection details, then launch:
